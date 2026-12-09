@@ -8,4 +8,5 @@
 - [[Design Principles Learned]]
 - [[Results Template]]
 - [[Resume and Portfolio Guide]]
+- [[Troubleshooting and Run 1 Lessons]]
 - [[Risks and Limitations]]

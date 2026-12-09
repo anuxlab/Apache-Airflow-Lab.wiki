@@ -11,6 +11,7 @@ Hands-on, benchmark-driven learning of **Apache Airflow** on **GitHub Free Actio
 6. [[Design Principles Learned]] — the takeaways
 7. [[Results Template]] — fill in after runs
 8. [[Resume and Portfolio Guide]] — how to present this
-9. [[Risks and Limitations]]
+9. [[Troubleshooting and Run 1 Lessons]] — where to look + what Run 1 taught us
+10. [[Risks and Limitations]]
 
 Repo code lives in `airflow-lab.zip` (workflows in `.github/workflows`).

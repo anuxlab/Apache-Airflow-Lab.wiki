@@ -4,6 +4,7 @@
 1. Push the codebase to a repo (public recommended). Actions → select workflow → **Run workflow** → keep defaults.
 2. Open the run → each matrix job's **Summary** shows a draft results table. Download artifacts `results-*` for JSON + logs.
 3. Run **99 · Aggregate benchmark report** (tick `commit_report` to save `docs/results/LATEST.md`).
+Tick **commit_results** (default on) to have successful experiments commit `docs/results/<workflow>/SUMMARY.md` back to the repo.
 Suggested order: 00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 99.
 
 ## CLI equivalents (gh)
@@ -33,7 +34,12 @@ git clone https://github.com/<owner>/<repo>.wiki.git   # create first page in th
 unzip airflow-lab.wiki.zip -d <repo>.wiki && cd <repo>.wiki && git add . && git commit -m "Add lab wiki" && git push
 ```
 
-## Debugging
+## Debugging (see [[Troubleshooting and Run 1 Lessons]])
+```bash
+python -m harness.diagnose                 # versions, env, DagBag signature, DAG discoverability
+python -m harness.run_dag_test --dag-id e01_hello_taskflow   # exit code tells you why
+python -m harness.dump_logs                # print useful bits of results/logs/**
+```
 | Symptom | Check |
 |---|---|
 | pip install fails | constraints file for that Airflow/Python pair must exist; change inputs |

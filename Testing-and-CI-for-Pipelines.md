@@ -1,0 +1,50 @@
+# Testing and CI for Data Pipelines
+
+## 1. A test pyramid for orchestrated pipelines
+| Layer | Example here | Speed | Catches |
+|---|---|---|---|
+| Pure-function unit tests | `tests/test_etl_units.py` (TC-10…14: determinism, transform rules, gate, idempotent load, partition isolation) | milliseconds | logic bugs |
+| DAG hygiene tests | `tests/test_dag_quality.py` (38 cases) | ≈ 2 s | import errors, cycles, missing tags/retries, discovery loss |
+| In-process DAG run | `harness.run_dag_test` → `dag.test()` | seconds | task wiring, XCom, trigger rules |
+| Scenario tests with real services | `harness.bench_executor` | tens of seconds | scheduler/executor/DB behaviour |
+| Property verifiers | `harness.verify_etl` | seconds | warehouse invariants after execution |
+
+## 2. CI design decisions
+| Decision | Rationale |
+|---|---|
+| **Constraints files** for installation | reproducible dependency sets |
+| **Composite action** `setup-airflow` | one place to fix install/environment logic across 10 workflows |
+| **Matrix with dynamic axes** | operators choose versions/sizes at dispatch |
+| **`fail-fast: false`** | one failing cell must not hide others |
+| **`continue-on-error` only for expected-risk cells** (SQLite) | risk is a finding, not noise |
+| **Artifacts with `if: always()`** | failed runs are the most important to inspect |
+| **Success-gated publish job** | the repository never holds partial results |
+| **Expected-failure cases with reason assertions** | a test must fail for the *right* reason |
+
+## 3. Test oracles used
+| Experiment | Oracle |
+|---|---|
+| E03 | warehouse rows == independently computed expectation; duplicates == 0; gate ⇒ exit code 1 and empty partition |
+| E07 | run list (DB) consistent with side-effect stamps (files) |
+| E08 | exact expected state per task + attempt log + callback file |
+| E05 | DAGs loaded == generated; import errors == 0 |
+
+## 4. Meta-tests
+- **Cycle fixture must fail** — proves the cycle check works.
+- **Discovery guard** — asserts that every file yields a DAG.
+- **Reason-asserting expected failures** — prevent "green for the wrong reason".
+
+## 5. Practical advice
+1. Run hygiene tests on every pull request; they are cheap.
+2. Keep scenario tests manual or scheduled — they are slower and use services.
+3. Store results as data (JSON) so trends can be tracked and tests can be compared across commits.
+4. Pin the Airflow version per workflow; upgrade by running the *whole* matrix on the new version first.
+
+<details><summary><b>Q1.</b> Which layers would you run on every commit?</summary>
+
+Pure unit tests and DAG hygiene tests (≈ seconds); scenario tests on demand or nightly.
+</details>
+
+## References
+- Airflow best practices (testing DAGs) — <https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html>
+- GitHub Actions workflow syntax — <https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions>

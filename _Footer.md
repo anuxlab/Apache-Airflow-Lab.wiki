@@ -1,1 +1,1 @@
-Apache Airflow Lab · benchmarks run on GitHub-hosted runners (2 vCPU / 7 GB) — relative, not production, numbers.
+<sub>Apache Airflow Lab · created for learning, resume and interview preparation · experiments run on free GitHub Actions runners (4 vCPU as reported) · figures generated from the committed result archives · [Glossary](Glossary) · [References](References)</sub>

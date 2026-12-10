@@ -2,7 +2,7 @@
 
 > **Mission.** Understand, measure and explain how Apache Airflow behaves under realistic engineering decisions — DAG design, data-quality control, fan-out strategy, executor choice, metadata-database choice and scheduler tuning — by combining *theory* (how Airflow works and why), *experiments* (a reproducible, matrix-parallel ladder on free CI) and *practice* (what the evidence means for production systems).
 >
-> **Purpose of this project.** It was created as a **portfolio and interview-preparation artefact** that is simultaneously an open learning resource: every claim is tied to a measurement, every hypothesis is stated before it is tested, and refuted hypotheses and our own defects are documented rather than hidden.
+> **Purpose of this project.** It was created as an open learning resource: every claim is tied to a measurement, every hypothesis is stated before it is tested, and refuted hypotheses and our own defects are documented rather than hidden.
 
 ![One experiment job, end to end](images/fig-experiment-pipeline.png)
 <sub>Figure 0 — The lifecycle of one experiment cell: manual dispatch → matrix cell → environment → diagnostics → scenario → results → draft report → success-gated publication.</sub>

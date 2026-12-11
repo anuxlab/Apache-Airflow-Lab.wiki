@@ -75,30 +75,63 @@
 
 ## 5. Numericals from the stories
 **N1 — runs per DAG.** Shopify: 150,000 runs/day over 10,000 DAGs. Uber: 450,000 pipeline runs/day over 200,000 pipelines. Average runs per DAG/pipeline per day?
+
 <details><summary><b>Solution</b></summary>
 
-Shopify: 150,000 / 10,000 = **15 runs per DAG per day**. Uber: 450,000 / 200,000 = **2.25 runs per pipeline per day**. Most pipelines run roughly daily; the platform scale comes from *breadth* (many pipelines) more than from high-frequency individual pipelines.
+**Step 1 — Shopify**
+- 150,000 runs ÷ 10,000 DAGs = **15 runs per DAG per day**
+
+**Step 2 — Uber**
+- 450,000 runs ÷ 200,000 pipelines = **2.25 runs per pipeline per day**
+
+**Conclusion:** most pipelines run roughly daily; platform scale comes from the *number* of pipelines more than from high-frequency individual ones.
 </details>
 
 **N2 — Little's law at Shopify (illustrative).** Average 400 tasks running at a time. If the mean task lasts 2 minutes, what task throughput does this imply, per day?
+
 <details><summary><b>Solution</b></summary>
 
-λ = L / W = 400 / 120 s = **3.33 tasks/s ≈ 288,000 tasks/day** (assumption: 2-minute mean; the real mean is not reported). If tasks lasted 20 s instead, the same 400 slots would sustain 20 tasks/s ≈ 1.7 M/day — the *task duration distribution* matters as much as slot count.
+**Step 1 — Little's law, λ = L ÷ W**
+- L = 400 tasks, W = 2 min = 120 s
+
+**Step 2 — throughput**
+- λ = 400 / 120 = **3.33 tasks/s**
+
+**Step 3 — per day**
+- 3.33 × 86,400 ≈ **288,000 tasks/day**
+
+**Step 4 — sensitivity**
+- If W = 20 s: λ = 400 / 20 = 20 tasks/s ≈ 1.7 million/day
+
+**Note:** the 2-minute mean is an assumption; the real mean was not reported.
 </details>
 
 **N3 — Bosch growth.** From 1,000 to 50,000 DAG runs/hour. Runs per second at each end? What does 1.2 M runs/day imply as an average hourly rate?
+
 <details><summary><b>Solution</b></summary>
 
-1,000/3,600 = **0.28 runs/s**; 50,000/3,600 = **13.9 runs/s**; 1.2 M/24 = **50,000/hour** — i.e. the daily figure corresponds to sustaining the *peak* hourly rate all day.
+**Step 1 — runs per second at each end**
+- 1,000 / 3,600 = **0.28 runs/s**
+- 50,000 / 3,600 = **13.9 runs/s**
+
+**Step 2 — daily figure as an hourly average**
+- 1.2 M / 24 = **50,000 runs/hour**
+
+**Conclusion:** 1.2 M/day corresponds to sustaining the *peak* hourly rate all day.
 </details>
 
 **N4 — Uber platform density.** 200,000 pipelines, ≈ 750,000 task runs/day. Mean task runs per pipeline per day?
+
 <details><summary><b>Solution</b></summary>
 
-750,000 / 200,000 = **3.75 task runs per pipeline per day** — many pipelines are small and infrequent.
+**Step 1 — ratio**
+- 750,000 task runs ÷ 200,000 pipelines = **3.75 task runs per pipeline per day**
+
+**Conclusion:** many pipelines are small and infrequent.
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Is the typical Airflow deployment as large as Shopify's?</summary>
 
 No. In the 2022 survey 62.5 % of users had 11–250 DAGs in their largest instance and 75 % had ≤ 100 tasks per DAG.

@@ -57,6 +57,7 @@ Because many things fail. The test must show it failed for the intended reason â
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Intermediate]</b> Why does one run per cell limit the conclusions?</summary>
 
 No dispersion estimate: a 5-point difference (e.g. Celery topologies) cannot be distinguished from noise.

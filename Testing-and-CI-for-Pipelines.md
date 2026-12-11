@@ -46,6 +46,7 @@ Pure unit tests and DAG hygiene tests (≈ seconds); scenario tests on demand or
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why run DAG-load tests in CI?</summary>
 
 Import errors, cycles and missing metadata are caught before deployment.
@@ -56,7 +57,11 @@ A test of the test infrastructure — e.g. the cycle fixture that must be report
 </details>
 <details><summary><b>[Numerical]</b> The quality suite takes 2.1 s per run. How long for 50 pull requests a day, 3 pushes each?</summary>
 
-150 × 2.1 s = **315 s ≈ 5.3 min/day** of CI time — negligible versus its value.
+1. Pushes per day = 50 pull requests × 3 = 150
+2. CI time per run = 2.1 s
+3. Total = 150 × 2.1 = **315 s**
+4. In minutes = 315 / 60 ≈ **5.3 min/day**
+5. Negligible compared with the value of catching defects early
 </details>
 
 ## References

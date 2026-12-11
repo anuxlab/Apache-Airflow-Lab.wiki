@@ -65,6 +65,7 @@ sequenceDiagram
 - The *discovery* failure of our first run lived in the DAG processor ("Found 2 files"), not the scheduler — knowing the component boundaries shortened diagnosis ([Lessons](Threats-to-Validity-and-Lessons)).
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Which component parses DAG files in Airflow 3?</summary>
 
 The standalone DAG processor; the scheduler reads the serialised result from the metadata database.

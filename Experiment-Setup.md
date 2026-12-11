@@ -83,6 +83,7 @@ In Airflow 3 task processes report to the API server over the Execution API usin
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why does the lab install Airflow with constraints files?</summary>
 
 They pin the tested dependency versions, making installs reproducible for each Airflow/Python pair.

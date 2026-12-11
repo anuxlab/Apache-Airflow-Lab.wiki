@@ -16,12 +16,12 @@
 
 ```mermaid
 flowchart TD
-  Q1{Single machine enough?}
-  Q1 -->|yes, dev/CI or modest load| L[LocalExecutor + Postgres in prod]
-  Q1 -->|no| Q2{Need per-task isolation / custom images / bursty scale-to-zero?}
-  Q2 -->|yes| K[KubernetesExecutor]
-  Q2 -->|no, steady high volume of short tasks| C[CeleryExecutor]
-  Q2 -->|tasks must run near data or in another network| E[Edge Executor]
+  Q1{"Single machine enough?"}
+  Q1 -->|"yes, dev/CI or modest load"| L["LocalExecutor + Postgres in prod"]
+  Q1 -->|"no"| Q2{"Need per-task isolation / custom images / bursty scale-to-zero?"}
+  Q2 -->|"yes"| K["KubernetesExecutor"]
+  Q2 -->|"no, steady high volume of short tasks"| C["CeleryExecutor"]
+  Q2 -->|"tasks must run near data or in another network"| E["Edge Executor"]
 ```
 
 ## 2. The concurrency limits (the *binding constraint* is the minimum)
@@ -39,16 +39,41 @@ flowchart TD
 
 ### Numerical N1 — which limit binds?
 `parallelism=32`, DAG `max_active_tasks=16`, tasks use pool `api` with 8 slots, 100 ready tasks, each 6 s.
+
 <details><summary><b>Solution</b></summary>
 
-Effective concurrency = min(32, 16, 8) = **8** (the pool). Waves = ⌈100/8⌉ = 13 → **≥ 78 s**. Raising `parallelism` or `max_active_tasks` changes nothing; raise the pool (if the downstream API allows).
+**Step 1 — list the limits**
+- parallelism = 32
+- DAG `max_active_tasks` = 16
+- pool `api` = 8 slots
+
+**Step 2 — effective concurrency = smallest limit**
+- min(32, 16, 8) = **8** (the pool binds)
+
+**Step 3 — waves**
+- ⌈100 / 8⌉ = 13
+
+**Step 4 — minimum runtime**
+- 13 × 6 s = **≥ 78 s**
+
+**Step 5 — what does not help**
+- Raising `parallelism` or `max_active_tasks` changes nothing; raise the pool if the downstream API allows.
 </details>
 
 ### Numerical N2 — Celery slots
 3 worker hosts × `worker_concurrency=8` ⇒ 24 slots; `parallelism=20`. Maximum concurrent tasks? How many hosts would 80 concurrent tasks need at the same setting?
+
 <details><summary><b>Solution</b></summary>
 
-min(24, 20) = **20** (parallelism binds). For 80 concurrent tasks: raise `parallelism ≥ 80` and slots ≥ 80 ⇒ 80/8 = **10 hosts**.
+**Step 1 — slots offered by workers**
+- 3 hosts × 8 = 24 slots
+
+**Step 2 — maximum concurrent tasks**
+- min(24, parallelism 20) = **20** (parallelism binds)
+
+**Step 3 — hosts for 80 concurrent tasks**
+- Need parallelism ≥ 80 and slots ≥ 80
+- hosts = 80 / 8 = **10**
 </details>
 
 ## 3. Evidence from the lab
@@ -68,6 +93,7 @@ A **pool** is a named budget of slots; each task occupies slots while running (d
 | Execution near data / other networks | Edge Executor |
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Is the executor a separate service?</summary>
 
 No. It is a configuration of the scheduler that decides how/where task instances run.
@@ -86,7 +112,8 @@ Celery: workers are already running, so task start is cheap. KubernetesExecutor 
 </details>
 <details><summary><b>[Advanced]</b> Derive the number of Celery hosts needed to sustain λ = 5 tasks/s of 20-second tasks with 8 slots per host.</summary>
 
-Little's law: average concurrency L = λW = 5 × 20 = 100 slots. Hosts = ⌈100/8⌉ = **13** (add headroom for variance and start-up; verify that CPU/memory per task fits).
+1. Little's law: average concurrency L = λW = 5 × 20 = 100 slots
+2. Hosts = ⌈100/8⌉ = **13** (add headroom for variance and start-up; verify that CPU/memory per task fits)
 </details>
 <details><summary><b>[Advanced]</b> Why can raising <code>parallelism</code> make a pipeline slower?</summary>
 

@@ -33,13 +33,18 @@ R2 — adding cost metrics to E10 allows a latency-vs-CPU trade-off curve.
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Intermediate]</b> Why record <code>data_interval_*</code> in E07 next time?</summary>
 
 It distinguishes interval-based from trigger-time timetable semantics, which logical dates alone cannot.
 </details>
 <details><summary><b>[Numerical]</b> Run-to-run standard deviation of efficiency is about σ = 3 points. How many repeats <i>n</i> per cell are needed so that a 5-point difference between two cells is distinguishable at ≈ 95 % confidence?</summary>
 
-For two means, SE_diff = σ√(2/n). Require 1.96 × SE_diff ≤ 5 ⇒ n ≥ 2 × (1.96 × 3 / 5)² = 2 × 1.38 ≈ **2.8 ⇒ 3 repeats** under a normal approximation. With so few samples σ is itself uncertain and the t-distribution is wider, so plan **n ≥ 5** (and measure σ first).
+1. For two means, SE_diff = σ√(2/n)
+2. Require 1.96 × SE_diff ≤ 5  
+   ⇒ n ≥ 2 × (1.96 × 3 / 5)² = 2 × 1.38 ≈ **2.8  
+   ⇒ 3 repeats** under a normal approximation
+3. With so few samples σ is itself uncertain and the t-distribution is wider, so plan **n ≥ 5** (and measure σ first)
 </details>
 
 ## References

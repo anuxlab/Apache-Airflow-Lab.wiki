@@ -12,12 +12,12 @@
 
 ```mermaid
 flowchart TD
-  S{How should this DAG start?}
-  S -->|fixed calendar| T[cron / timetable]
-  S -->|when upstream data is updated| A[asset schedule]
-  S -->|human or external system decides| M[manual / REST trigger]
-  S -->|re-process history| B[backfill / catch-up]
-  T --> I[make tasks idempotent + key by logical date]
+  S{"How should this DAG start?"}
+  S -->|"fixed calendar"| T["cron / timetable"]
+  S -->|"when upstream data is updated"| A["asset schedule"]
+  S -->|"human or external system decides"| M["manual / REST trigger"]
+  S -->|"re-process history"| B["backfill / catch-up"]
+  T --> I["make tasks idempotent + key by logical date"]
   A --> I
   B --> I
 ```
@@ -72,24 +72,53 @@ def consume_orders(): ...
 
 ## 7. Numericals
 **N1 — number of runs.** A DAG with `@daily` and `catchup=True` is unpaused when `start_date` is 400 days ago; each run takes 10 min; `max_active_runs=4`; assume no other limits. Runs created? Minimum wall-clock?
+
 <details><summary><b>Solution</b></summary>
 
-Runs ≈ **400** (one per day). With 4 in parallel: waves = ⌈400/4⌉ = 100; wall-clock = 100 × 10 min = **1,000 min ≈ 16.7 h**. Raising `max_active_runs` to 10 → ⌈400/10⌉ × 10 = 400 min ≈ 6.7 h, provided task and pool limits allow it.
+**Step 1 — runs created**
+- one per day for 400 days ≈ **400 runs**
+
+**Step 2 — waves with max_active_runs = 4**
+- ⌈400 / 4⌉ = 100
+
+**Step 3 — wall-clock**
+- 100 × 10 min = **1,000 min ≈ 16.7 h**
+
+**Step 4 — effect of raising max_active_runs to 10**
+- ⌈400 / 10⌉ = 40 waves
+- 40 × 10 min = **400 min ≈ 6.7 h** (if task and pool limits allow)
 </details>
 
 **N2 — cron arithmetic.** How many runs per 30-day month for `*/15 * * * *`? For `0 2 * * 1-5` (assume 22 weekdays)?
+
 <details><summary><b>Solution</b></summary>
 
-96 × 30 = **2,880** runs; weekday schedule = **22** runs.
+**Step 1 — `*/15 * * * *` per day**
+- 24 h × 4 = 96 runs/day
+
+**Step 2 — per 30-day month**
+- 96 × 30 = **2,880 runs**
+
+**Step 3 — `0 2 * * 1-5` per month**
+- one run per weekday = **22 runs**
 </details>
 
 **N3 — catch-up cost.** 400 catch-up runs × 12 tasks each = how many task instances? If metadata is retained for 28 days, what is the steady-state TI row count for a DAG that runs hourly with 12 tasks?
+
 <details><summary><b>Solution</b></summary>
 
-400 × 12 = **4,800** TIs. Hourly DAG: 24 × 28 = 672 runs × 12 = **8,064** TI rows retained.
+**Step 1 — task instances created by the catch-up**
+- 400 runs × 12 tasks = **4,800 TIs**
+
+**Step 2 — steady state for an hourly DAG**
+- runs retained = 24 × 28 = 672
+
+**Step 3 — rows retained**
+- 672 × 12 = **8,064 TI rows**
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What is a logical date?</summary>
 
 The identifier of the period a run represents — not necessarily when it executes.

@@ -45,7 +45,10 @@ Record scheduler CPU and database queries per second at each idle-sleep value, a
 
 <details><summary><b>[Numerical]</b> Predict the total time for a 30-hop chain of 1-second tasks at idle-sleep 0.5 s (fit: gap = 0.18 + 0.65·idle).</summary>
 
-gap = 0.18 + 0.325 = 0.505 s ⇒ 30 × (1 + 0.505) = **≈ 45 s**. With idle 5 s: gap 3.43 ⇒ 30 × 4.43 = **133 s**.
+1. gap = 0.18 + 0.325 = 0.505 s  
+   ⇒ 30 × (1 + 0.505) = **≈ 45 s**
+2. With idle 5 s: gap 3.43  
+   ⇒ 30 × 4.43 = **133 s**
 </details>
 
 ## References

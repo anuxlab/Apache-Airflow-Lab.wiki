@@ -39,6 +39,7 @@ It normalises by the workload's theoretical minimum, so efficiency (ideal ÷ obs
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Intermediate]</b> Name two production effects a single-VM Celery test cannot reveal.</summary>
 
 Network latency/partitions between broker, workers and database; node failure and recovery behaviour.

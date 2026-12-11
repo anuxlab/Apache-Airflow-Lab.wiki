@@ -64,11 +64,21 @@ It measures run-time cost in one process. The static variant's parse and seriali
 
 <details><summary><b>[Numerical]</b> Predict lean parse time for 2,000 files × 20 tasks using 0.86 ms/file + 67 µs/task; then the time with 20 ms top-level work per file.</summary>
 
-Lean: 2,000×0.86 ms = 1.72 s; tasks 40,000×67 µs = 2.68 s ⇒ **≈ 4.4 s**. With top-level work: + 2,000 × 20 ms = 40 s ⇒ **≈ 44.4 s** (×10). The top-level term is ~9× the whole lean cost.
+1. Lean: 2,000×0.86 ms = 1.72 s
+2. Tasks 40,000×67 µs = 2.68 s  
+   ⇒ **≈ 4.4 s**
+3. With top-level work: + 2,000 × 20 ms = 40 s  
+   ⇒ **≈ 44.4 s** (×10)
+4. The top-level term is ~9× the whole lean cost
 </details>
 <details><summary><b>[Numerical]</b> Using the mapped fit 6.7 s + 96 ms×N and the static fit 7.2 s + 78 ms×N, at what N do they cross?</summary>
 
-6.7 + 0.096N = 7.2 + 0.078N ⇒ 0.018N = 0.5 ⇒ **N ≈ 28**. Below ≈ 28 mapped is slightly faster in this model; above it static is. The fitted difference at N = 500 is ≈ 8.4 s (measured 8.6 s).
+1. 6.7 + 0.096N = 7.2 + 0.078N  
+   ⇒ 0.018N = 0.5  
+   ⇒ **N ≈ 28**
+2. Below ≈ 28 mapped is slightly faster in this model
+3. Above it static is
+4. The fitted difference at N = 500 is ≈ 8.4 s (measured 8.6 s)
 </details>
 
 ## References

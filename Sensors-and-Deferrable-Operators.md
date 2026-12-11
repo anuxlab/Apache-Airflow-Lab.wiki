@@ -33,36 +33,71 @@ Many provider operators have `deferrable=True` options (e.g. waiting for a cloud
 
 ## 4. Numericals
 **N1 — slot cost.** One sensor waits 60 min. Poke mode vs reschedule (60 checks × 2 s each) vs deferrable.
+
 <details><summary><b>Solution</b></summary>
 
-Poke: 60 × 60 = **3,600 slot-seconds**. Reschedule: 60 × 2 = **120 slot-seconds** (30× less). Deferrable: **≈ 0** worker slot-seconds (a coroutine in the triggerer).
+**Step 1 — poke mode**
+- slot held for the whole wait: 60 min × 60 s = **3,600 slot-seconds**
+
+**Step 2 — reschedule mode**
+- 60 checks × 2 s each = **120 slot-seconds**
+
+**Step 3 — deferrable mode**
+- a coroutine in the triggerer → **≈ 0 worker slot-seconds**
+
+**Step 4 — compare**
+- Reschedule uses 3,600 / 120 = **30× less** than poke.
 </details>
 
 **N2 — starvation.** A pool has 16 slots. 24 sensors in poke mode (1 slot each) wait for files that arrive in 2 hours. Real work tasks needing slots from the same pool: what happens?
+
 <details><summary><b>Solution</b></summary>
 
-16 sensors take all slots; 8 sensors queue; **real tasks cannot run** until sensors finish — a classic deadlock-like starvation. Fixes: reschedule or deferrable mode; separate pool for sensors; timeouts.
+**Step 1 — slots taken by sensors**
+- min(24 sensors, 16 slots) = 16 sensors run
+- 24 − 16 = 8 sensors wait in the queue
+
+**Step 2 — slots left for real work**
+- 16 − 16 = **0**
+
+**Step 3 — consequence**
+- Real tasks cannot run until sensors finish (about 2 hours): starvation.
+
+**Fixes**
+- reschedule or deferrable mode
+- a separate pool for sensors
+- sensor timeouts
 </details>
 
 **N3 — event latency.** Poke interval 5 min; the file arrives uniformly at random between checks. Expected detection delay?
+
 <details><summary><b>Solution</b></summary>
 
-Uniform over [0, 5 min] ⇒ mean **2.5 min**, worst case 5 min (plus start-up). A deferrable trigger polling every 10 s reduces mean delay to ≈ 5 s.
+**Step 1 — model**
+- The file arrives at a uniformly random time between two checks (interval 5 min).
+
+**Step 2 — expected delay**
+- mean = 5 / 2 = **2.5 min**
+- worst case = **5 min** (plus start-up)
+
+**Step 3 — with a deferrable trigger polling every 10 s**
+- mean = 10 / 2 = **≈ 5 s**
 </details>
 
 ## 5. Choosing
 ```mermaid
 flowchart TD
-  W{Waiting for an external condition?}
-  W -->|short wait < 1 min| P[poke is fine]
-  W -->|long wait, provider offers deferrable| D[deferrable operator]
-  W -->|long wait, no deferrable option| R[sensor in reschedule mode + timeout]
-  D --> M[monitor the triggerer]
-  R --> M2[dedicated pool for sensors]
+  W{"Waiting for an external condition?"}
+  W -->|"short wait under 1 min"| P["poke is fine"]
+  W -->|"long wait, provider offers deferrable"| D["deferrable operator"]
+  W -->|"long wait, no deferrable option"| R["sensor in reschedule mode + timeout"]
+  D --> M["monitor the triggerer"]
+  R --> M2["dedicated pool for sensors"]
 ```
 **Always set a `timeout`** and a sane `poke_interval`; prefer **asset-driven scheduling** when the "condition" is "upstream data was produced" ([Scheduling](Scheduling-and-Time-Semantics)).
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why are poke-mode sensors expensive?</summary>
 
 They hold a worker slot for the entire wait.

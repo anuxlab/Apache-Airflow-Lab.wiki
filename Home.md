@@ -13,9 +13,9 @@
 
 ```mermaid
 flowchart LR
-  A[Part I · Foundations<br/>concepts → architecture → scheduling → scaling] --> B[Part II · Experiments<br/>hypotheses, data, analysis]
-  B --> C[Part III · Industry practice<br/>real deployments, comparisons]
-  C --> D[Part IV · Reference<br/>numericals, glossary, sources]
+  A["Part I · Foundations<br/>concepts → architecture → scheduling → scaling"] --> B["Part II · Experiments<br/>hypotheses, data, analysis"]
+  B --> C["Part III · Industry practice<br/>real deployments, comparisons"]
+  C --> D["Part IV · Reference<br/>numericals, glossary, sources"]
 ```
 
 | Part | Chapters | You will learn |

@@ -26,9 +26,9 @@ Rules: all schedulers, DAG processors and workers must see **the same DAG code**
 ## 3. Environments and promotion
 ```mermaid
 flowchart LR
-  D[dev: local / ephemeral cluster] --> S[staging: prod-like data]
-  S --> P[production: CD only]
-  C[CI: lint · pytest gates · DAG-load test · version matrix] --> S
+  D["dev: local / ephemeral cluster"] --> S["staging: prod-like data"]
+  S --> P["production: CD only"]
+  C["CI: lint · pytest gates · DAG-load test · version matrix"] --> S
 ```
 Use ephemeral clusters for realistic DAG tests and run the **same hygiene tests** in CI (lab's E02) before promotion.
 
@@ -49,19 +49,38 @@ Surveys report that migrating from Airflow 2 to 3 is a major undertaking for lar
 
 ### Numerical N1 — size a Celery pool
 Target 3 tasks/s, average task duration 40 s, 8 slots per worker host, 30 % headroom.
+
 <details><summary><b>Solution</b></summary>
 
-L = 3 × 40 = 120 concurrent tasks; with 30 % headroom 156 slots; hosts = ⌈156/8⌉ = **20**.
+**Step 1 — average concurrency (Little's law)**
+- L = λ × W = 3 × 40 = **120 tasks**
+
+**Step 2 — add 30 % headroom**
+- 120 × 1.3 = **156 slots**
+
+**Step 3 — hosts**
+- ⌈156 / 8⌉ = ⌈19.5⌉ = **20 hosts**
 </details>
 
 ### Numerical N2 — cost of static vs baked
 A 2-minute image rebuild on every DAG change with 40 changes/day vs git-sync (≈ 10 s propagation). Daily CI time saved by git-sync?
+
 <details><summary><b>Solution</b></summary>
 
-Rebuild: 40 × 2 min = 80 min/day. Sync: 40 × 10 s ≈ 6.7 min/day ⇒ saves ≈ **73 min/day** of pipeline time, at the cost of weaker immutability.
+**Step 1 — image rebuild**
+- 40 changes × 2 min = **80 min/day**
+
+**Step 2 — git-sync**
+- 40 changes × 10 s = 400 s ≈ **6.7 min/day**
+
+**Step 3 — time saved**
+- 80 − 6.7 ≈ **73 min/day**
+
+**Trade-off:** weaker immutability than baked images.
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why is Docker Compose not a production deployment?</summary>
 
 It is a single-host convenience for learning; it lacks HA, scaling, and operational controls.

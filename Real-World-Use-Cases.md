@@ -48,13 +48,15 @@ The gap between consecutive tasks (E10): with a default-like idle-sleep, latency
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Which lab experiment should you reproduce first for a large DAG estate?</summary>
 
 E05 (parse benchmark) with your real import costs.
 </details>
 <details><summary><b>[Numerical]</b> A team adds a 0.3 s remote call at import time to 400 files. Extra serial parse time per cycle?</summary>
 
-400 × 0.3 = **120 s** — four times a 30 s interval; move the call into a task.
+1. 400 × 0.3 = **120 s** — four times a 30 s interval
+2. Move the call into a task
 </details>
 
 ## References

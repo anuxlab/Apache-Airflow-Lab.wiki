@@ -91,6 +91,7 @@ XComs are stored in the metadata database; passing data through them bloats it a
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What makes a load idempotent?</summary>
 
 Re-running produces the same final state: delete-then-insert of the partition in one transaction, with a primary key on the partition key.

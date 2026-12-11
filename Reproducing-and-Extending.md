@@ -55,6 +55,7 @@ Without a reason-specific oracle any crash passes. State the exit code and a sid
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What is the first workflow to run after forking?</summary>
 
 `00-env-smoke`, to confirm installation, constraints and diagnostics.

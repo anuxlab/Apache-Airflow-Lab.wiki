@@ -24,11 +24,11 @@
 ## 3. Why the database is the bottleneck-in-waiting
 ```mermaid
 flowchart LR
-  S[scheduler loops] -->|read/write state| DB[(metadata DB)]
-  A[API server] --> DB
-  P[DAG processor] -->|serialised DAGs| DB
-  W[workers via Execution API] --> A
-  H[UI / API users] --> A
+  S["scheduler loops"] -->|"read/write state"| DB[("metadata DB")]
+  A["API server"] --> DB
+  P["DAG processor"] -->|"serialised DAGs"| DB
+  W["workers via Execution API"] --> A
+  H["UI / API users"] --> A
 ```
 Every task state change, every scheduler loop and every UI page touches this database. Large histories slow queries and the UI.
 
@@ -41,16 +41,42 @@ Every task state change, every scheduler loop and every UI page touches this dat
 
 ### Numerical N1 — retained rows
 A platform runs 150,000 DagRuns/day with an average of 10 tasks per DAG (illustrative). Task-instance rows added per day? Retained after 28 days vs 365 days?
+
 <details><summary><b>Solution</b></summary>
 
-150,000 × 10 = **1.5 M TI rows/day**. 28 days → **42 M**; 365 days → **547.5 M** (≈ 13× larger). Even before XComs and events, unbounded retention multiplies table size and index maintenance by an order of magnitude.
+**Step 1 — task-instance rows per day**
+- 150,000 runs × 10 tasks = **1.5 million rows/day**
+
+**Step 2 — retained with 28-day retention**
+- 1.5 M × 28 = **42 million rows**
+
+**Step 3 — retained with 365-day retention**
+- 1.5 M × 365 = **547.5 million rows**
+
+**Step 4 — ratio**
+- 547.5 / 42 ≈ **13×** larger
+
+**Conclusion:** unbounded retention multiplies table size and index maintenance by an order of magnitude (before counting XComs and events).
 </details>
 
 ### Numerical N2 — XCom size
 200 mapped tasks each return a 50 KB result via XCom, 24 runs/day. Daily XCom volume?
+
 <details><summary><b>Solution</b></summary>
 
-200 × 50 KB = 10 MB per run; × 24 = **240 MB/day** into the metadata DB (≈ 6.7 GB per 28 days). Writing results to object storage and passing a ~100-byte URI cuts this to ≈ 0.5 MB/day.
+**Step 1 — XCom per run**
+- 200 tasks × 50 KB = 10,000 KB = **10 MB**
+
+**Step 2 — per day (24 runs)**
+- 10 MB × 24 = **240 MB/day**
+
+**Step 3 — per 28 days**
+- 240 MB × 28 = 6,720 MB ≈ **6.7 GB**
+
+**Step 4 — alternative: pass a URI instead**
+- 200 tasks × 100 bytes × 24 runs = 480,000 bytes ≈ **0.5 MB/day**
+
+**Conclusion:** writing results to object storage and passing a URI cuts the volume by about 500×.
 </details>
 
 ## 5. Operational practices
@@ -63,6 +89,7 @@ A platform runs 150,000 DagRuns/day with an average of 10 tasks per DAG (illustr
 | Keep DAG processor and scheduler close to the DB | latency multiplies per loop |
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Which database should production use?</summary>
 
 PostgreSQL or MySQL; SQLite is for development and tests.

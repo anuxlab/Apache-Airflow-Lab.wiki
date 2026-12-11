@@ -52,6 +52,7 @@ It makes API drift visible immediately — the exact signature of the installed 
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What is a heartbeat log line for?</summary>
 
 It shows liveness and progress (run and task-state counts) during long waits so a stall is visible immediately.

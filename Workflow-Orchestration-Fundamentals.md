@@ -7,14 +7,14 @@ A **scheduler** answers "*when* should this command start?". An **orchestrator**
 
 ```mermaid
 flowchart LR
-  C[cron: run at 02:00] --> P1[problem: job B needs job A's output]
-  P1 --> D[add dependencies]
-  D --> P2[problem: A failed at 02:10 — what now?]
-  P2 --> R[add retries + alerts]
-  R --> P3[problem: reprocess last month's data]
-  P3 --> B[add backfill + idempotency]
-  B --> P4[problem: 300 jobs, who owns what, what is slow?]
-  P4 --> O[orchestrator: DAGs · state · UI · logs · RBAC]
+  C["cron: run at 02:00"] --> P1["problem: job B needs job A's output"]
+  P1 --> D["add dependencies"]
+  D --> P2["problem: A failed at 02:10 — what now?"]
+  P2 --> R["add retries + alerts"]
+  R --> P3["problem: reprocess last month's data"]
+  P3 --> B["add backfill + idempotency"]
+  B --> P4["problem: 300 jobs, who owns what, what is slow?"]
+  P4 --> O["orchestrator: DAGs · state · UI · logs · RBAC"]
 ```
 
 | Capability | cron / systemd timers | Orchestrator (e.g. Airflow) |
@@ -55,12 +55,27 @@ Key quantities for any DAG with task durations *dᵢ*:
 
 ### Worked numerical N1 — critical path
 Durations (minutes): extract 5, validate 2, transform_A 8, transform_B 6, load 4, notify 1.
+
 <details><summary><b>Solution</b></summary>
 
-*T₁* = 5+2+8+6+4+1 = **26**.
-Paths: extract→validate→A→load→notify = 5+2+8+4+1 = **20**; via B = 5+2+6+4+1 = 18. So *T∞* = **20** (critical path through transform_A).
-Parallelism bound = 26/20 = **1.3**: a second worker helps (runs B beside A) but a third adds nothing.
-Makespan on 1 worker = 26; on ≥ 2 workers = 20 (lower bound attained). Speed-up = 26/20 = 1.3×.
+**Step 1 — total work T₁**
+- 5 + 2 + 8 + 6 + 4 + 1 = **26**
+
+**Step 2 — paths**
+- extract → validate → transform_A → load → notify = 5 + 2 + 8 + 4 + 1 = **20**
+- extract → validate → transform_B → load → notify = 5 + 2 + 6 + 4 + 1 = 18
+
+**Step 3 — critical path T∞**
+- T∞ = max(20, 18) = **20** (through transform_A)
+
+**Step 4 — parallelism bound**
+- T₁ / T∞ = 26 / 20 = **1.3**
+- A 2nd worker helps (runs B beside A); a 3rd adds nothing.
+
+**Step 5 — makespan**
+- 1 worker: 26
+- ≥ 2 workers: **20** (lower bound reached)
+- speed-up = 26 / 20 = 1.3×
 </details>
 
 ## 4. Reliability vocabulary
@@ -82,6 +97,7 @@ Makespan on 1 worker = 26; on ≥ 2 workers = 20 (lower bound attained). Speed-u
 4. Make work **observable**: logs, task states, durations.
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why can't two cron jobs "A then B" be made reliable by just starting B later?</summary>
 
 Duration varies. If A runs late or fails, B starts on stale or missing input. A dependency graph starts B only after A *succeeds*.
@@ -104,7 +120,9 @@ It is the maximum useful number of workers for that DAG. Provisioning beyond it 
 </details>
 <details><summary><b>[Numerical]</b> A DAG has T₁ = 120 min and T∞ = 30 min. What is the best possible makespan with 3 workers and with 8 workers?</summary>
 
-Lower bound = max(T₁/P, T∞). P=3: max(40, 30) = **40 min**. P=8: max(15, 30) = **30 min** (critical path dominates; the bound T₁/T∞ = 4, so >4 workers is wasted).
+1. Lower bound = max(T₁/P, T∞)
+2. P=3: max(40, 30) = **40 min**
+3. P=8: max(15, 30) = **30 min** (critical path dominates; the bound T₁/T∞ = 4, so >4 workers is wasted)
 </details>
 
 ## References

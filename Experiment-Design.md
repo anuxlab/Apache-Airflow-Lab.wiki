@@ -68,13 +68,15 @@ Any crash is a non-zero exit; only the exit code (1 = DagRun failed) and the emp
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Advanced]</b> Why use efficiency (ideal ÷ observed) rather than speed-up alone?</summary>
 
 Speed-up depends on the baseline chosen; efficiency normalises by the workload's theoretical minimum, so cells with different P and N remain comparable.
 </details>
 <details><summary><b>[Numerical]</b> If ideal = ⌈64/16⌉ × 5 s and observed = 42.0 s, what is the efficiency?</summary>
 
-Ideal = 20 s ⇒ efficiency = 20/42.0 = **47.6 %**.
+1. Ideal = 20 s  
+   ⇒ efficiency = 20/42.0 = **47.6 %**
 </details>
 
 ## References

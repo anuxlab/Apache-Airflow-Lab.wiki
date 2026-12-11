@@ -35,6 +35,7 @@ E10 extended with scheduler CPU and database load: it turns a latency curve into
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Intermediate]</b> Which gap most limits actionable conclusions?</summary>
 
 The missing CPU/DB cost measurements in E10 — latency gains cannot be weighed without cost.

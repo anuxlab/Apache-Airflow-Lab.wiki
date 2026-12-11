@@ -15,9 +15,9 @@ Never read Variables or Connections in **top-level DAG code**: each parse perfor
 ## 2. Where to keep secrets
 ```mermaid
 flowchart LR
-  A[Airflow UI / metadata DB] -->|simple, stored in DB (encrypted with a Fernet key)| OK1[acceptable for dev]
-  B[Environment variables AIRFLOW_CONN_*] --> OK2[good for containers]
-  C[Secrets backend: Vault · AWS Secrets Manager · GCP Secret Manager · Azure Key Vault] --> OK3[best for production: rotation, audit, central policy]
+  A["Airflow UI / metadata DB"] -->|"simple, stored in DB (encrypted with a Fernet key)"| OK1["acceptable for dev"]
+  B["Environment variables AIRFLOW_CONN_*"] --> OK2["good for containers"]
+  C["Secrets backend: Vault · AWS Secrets Manager · GCP Secret Manager · Azure Key Vault"] --> OK3["best for production: rotation, audit, central policy"]
 ```
 Airflow masks values of known secrets in task logs; do not rely on masking alone — never print credentials.
 
@@ -45,12 +45,26 @@ Airflow masks values of known secrets in task logs; do not rely on masking alone
 
 ## 6. Numericals
 **N1 — secret lookups at parse time.** 800 DAG files each call `Variable.get()` at module level; each lookup costs 8 ms against the database; the DAG processor re-parses every file every 30 s. Extra database calls per hour and added serial parse time per cycle?
+
 <details><summary><b>Solution</b></summary>
 
-Per cycle: 800 × 8 ms = **6.4 s** extra parse time, **800 calls**. Cycles/hour = 120 ⇒ **96,000 DB calls/hour** (≈ 27/s) solely for configuration — all avoidable by reading the Variable inside the task (executed only when the task runs).
+**Step 1 — extra parse time per cycle**
+- 800 files × 8 ms = **6,400 ms = 6.4 s**
+
+**Step 2 — extra database calls per cycle**
+- **800 calls**
+
+**Step 3 — cycles per hour**
+- 3,600 / 30 = 120
+
+**Step 4 — calls per hour**
+- 800 × 120 = **96,000 calls/hour** (≈ 27 per second)
+
+**Conclusion:** all of it is avoidable by reading the Variable inside the task (executed only when the task runs).
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Why not hard-code credentials in DAG files?</summary>
 
 They leak via version control and logs and cannot be rotated centrally; use connections/secrets backends.

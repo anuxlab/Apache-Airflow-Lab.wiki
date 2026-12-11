@@ -57,6 +57,7 @@ It prevents post-hoc rationalisation: when a result contradicts the hypothesis (
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Intermediate]</b> Why phrase objectives as testable research questions?</summary>
 
 Each question maps to an experiment with an oracle, so the objective can be answered with data or refuted.

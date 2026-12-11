@@ -54,9 +54,9 @@ Lab evidence: this exact DAG ran successfully in all four Airflow × Python cell
 XComs are stored in the **metadata database**, so they must stay small (identifiers, paths, counts). Large data belongs in object storage or a warehouse; pass the **reference**.
 ```mermaid
 flowchart LR
-  A[task A] -- "return value (≈ bytes–KB)" --> X[(XCom in metadata DB)]
-  X --> B[task B]
-  A -. "large data" .-> S[(object store / warehouse)]
+  A["task A"] -- "return value (≈ bytes–KB)" --> X[("XCom in metadata DB")]
+  X --> B["task B"]
+  A -. "large data" .-> S[("object store / warehouse")]
   S -. "path/URI passed via XCom" .-> B
 ```
 Our ETL (E03) passes only file paths and a small metadata dict.
@@ -79,18 +79,39 @@ Task arguments can contain Jinja (e.g. `{{ ds }}`) rendered at run time with con
 
 ## 7. Retry timing — numerical
 **N1.** A task has `retries=4`, `retry_delay=1 min`, exponential back-off that doubles each retry (ignore jitter), no cap. What is the maximum extra waiting time before the DAG gives up?
+
 <details><summary><b>Solution</b></summary>
 
-Delays: 1, 2, 4, 8 min → total = **15 minutes** of waiting (plus the 5 task executions themselves). With `max_retry_delay = 3 min` the delays become 1, 2, 3, 3 = **9 min**.
+**Step 1 — delays (doubling, no cap)**
+- retry 1: 1 min
+- retry 2: 2 min
+- retry 3: 4 min
+- retry 4: 8 min
+
+**Step 2 — total waiting**
+- 1 + 2 + 4 + 8 = **15 min** (plus the 5 executions themselves)
+
+**Step 3 — with `max_retry_delay` = 3 min**
+- delays: 1, 2, 3, 3
+- total = **9 min**
 </details>
 
 **N2.** With `retries=3` and `retry_delay=2 s`, the lab's flaky task (fails on tries 1–2) succeeded. How many attempts and how much delay?
+
 <details><summary><b>Solution</b></summary>
 
-3 attempts (E08 measured exactly 3); delays before attempts 2 and 3 = 2 × 2 s = **4 s**. It would have failed only if it failed on all 4 allowed attempts (1 + 3 retries).
+**Step 1 — attempts**
+- E08 measured exactly **3** attempts
+
+**Step 2 — delays**
+- before attempts 2 and 3: 2 × 2 s = **4 s**
+
+**Step 3 — when would it fail?**
+- Only if all 4 allowed attempts (1 + 3 retries) failed.
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Operator vs task vs task instance?</summary>
 
 An operator is a template; a task is an operator instance in a DAG; a task instance is that task in one specific DagRun.

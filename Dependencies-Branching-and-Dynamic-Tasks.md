@@ -27,6 +27,7 @@ A task's **trigger rule** decides whether it may run given the states of its ups
 
 ### Worked numerical N1 — evaluating rules
 Upstream states of task X: A=success, B=skipped, C=failed.
+
 <details><summary><b>Solution</b></summary>
 
 | Rule | Runs? | Why |
@@ -80,18 +81,34 @@ total(process.expand(path=make_items()))
 
 ## 7. Numericals
 **N2 — mapped width and runtime.** A mapped task expands to 600 instances, each 3 s, limited by `max_active_tis_per_dag=20`. Minimum runtime of this stage?
+
 <details><summary><b>Solution</b></summary>
 
-Waves = ⌈600/20⌉ = 30; runtime ≥ 30 × 3 s = **90 s** (plus scheduling/start-up overhead per wave; the lab measured 0.4–4 s per-task overhead depending on concurrency).
+**Step 1 — waves**
+- ⌈600 / 20⌉ = 30
+
+**Step 2 — minimum runtime**
+- 30 × 3 s = **90 s**
+
+**Step 3 — add overhead**
+- Scheduling and start-up overhead per wave comes on top; the lab measured 0.4–4 s per task depending on concurrency.
 </details>
 
 **N3 — fan-in with a skipped branch.** DAG: `pick → {A, B} → join`. `pick` chooses A. With the default rule, what is `join`'s state? With `none_failed_min_one_success`?
+
 <details><summary><b>Solution</b></summary>
 
-Default `all_success`: B is `skipped` ⇒ `join` is **skipped**. With `none_failed_min_one_success`: no failures, one success ⇒ `join` **runs**.
+**Step 1 — default rule `all_success`**
+- Upstream states: A = success, B = skipped
+- Not all upstreams succeeded → `join` is **skipped**
+
+**Step 2 — rule `none_failed_min_one_success`**
+- No upstream failed, and at least one succeeded
+- → `join` **runs**
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What does <code>a >> b</code> mean?</summary>
 
 `b` depends on `a`: `b` can start only after `a` meets b's trigger rule (default: success).

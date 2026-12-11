@@ -36,6 +36,7 @@ Principle 14: E10 measured the latency benefit of lower idle-sleep but not the C
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Which principle protects against silent DAG loss?</summary>
 
 Principle 3 — assert discovery (N files → N DAGs).

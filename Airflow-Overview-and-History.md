@@ -45,6 +45,7 @@ See [When to Choose Airflow](When-to-Choose-Airflow-and-Alternatives) for a syst
 APIs changed across the 2→3 boundary and between 3.x minors (imports under `airflow.sdk`, standalone DAG processor, Execution API; the `DagBag` constructor changed between 3.1 and 3.4). The lab therefore pins versions with constraints files and wraps volatile APIs ([Lessons](Threats-to-Validity-and-Lessons)).
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> What problem was Airflow created to solve?</summary>
 
 Managing growing numbers of interdependent data jobs as code at Airbnb — scheduling, dependency management, retries and visibility that ad-hoc cron scripts lacked.

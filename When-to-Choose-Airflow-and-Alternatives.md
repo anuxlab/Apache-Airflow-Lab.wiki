@@ -77,18 +77,18 @@
 ## 6. Decision guide
 ```mermaid
 flowchart TD
-  A{Mostly batch / scheduled / data-interval work?}
-  A -->|no — continuous events| S[stream processors; Airflow only to manage them]
-  A -->|no — long-lived per-entity business flows| T[Temporal / Step Functions]
-  A -->|yes| B{All work inside ONE platform e.g. Databricks / Snowflake / ADF?}
-  B -->|yes, simple| N[native scheduler of that platform]
-  B -->|no — many systems| C{Need low ops burden and accept cloud lock-in?}
-  C -->|yes| D[Step Functions / ADF / managed Airflow]
-  C -->|no| E{Primary mental model?}
-  E -->|tasks + schedules + big ecosystem| AF[Apache Airflow ✔]
-  E -->|data assets and lineage first| DG[Dagster]
-  E -->|lightweight dynamic Python flows| PF[Prefect]
-  E -->|containers on Kubernetes, platform-team owned| AR[Argo Workflows / Flyte / Kubeflow]
+  A{"Mostly batch / scheduled / data-interval work?"}
+  A -->|"no — continuous events"| S["stream processors; Airflow only to manage them"]
+  A -->|"no — long-lived per-entity business flows"| T["Temporal / Step Functions"]
+  A -->|"yes"| B{"All work inside ONE platform e.g. Databricks / Snowflake / ADF?"}
+  B -->|"yes, simple"| N["native scheduler of that platform"]
+  B -->|"no — many systems"| C{"Need low ops burden and accept cloud lock-in?"}
+  C -->|"yes"| D["Step Functions / ADF / managed Airflow"]
+  C -->|"no"| E{"Primary mental model?"}
+  E -->|"tasks + schedules + big ecosystem"| AF["Apache Airflow ✔"]
+  E -->|"data assets and lineage first"| DG["Dagster"]
+  E -->|"lightweight dynamic Python flows"| PF["Prefect"]
+  E -->|"containers on Kubernetes, platform-team owned"| AR["Argo Workflows / Flyte / Kubeflow"]
 ```
 
 ## 7. Selection criteria checklist
@@ -105,12 +105,26 @@ flowchart TD
 
 ## 8. Worked numerical — pricing intuition
 **N1.** A serverless state machine charges per state transition. A workflow has 12 transitions per run and runs 20,000 times a day. At an assumed price of $0.025 per 1,000 transitions, what is the monthly cost? Compare with a self-managed pool costing $1,500/month.
+
 <details><summary><b>Solution</b></summary>
 
-Transitions/day = 12 × 20,000 = 240,000 ⇒ per 30 days = 7.2 M ⇒ cost = 7,200 × $0.025 = **$180/month** (assumed price; check current pricing). At this volume pay-per-use wins; if runs grow 10× (7,200 → $1,800) the break-even versus the fixed $1,500 pool is reached near **8.3×** the volume. Cost models differ by orders of magnitude depending on *how many tiny steps* a workflow has — a factor not visible in feature tables.
+**Step 1 — transitions per day**
+- 12 × 20,000 = 240,000
+
+**Step 2 — per 30 days**
+- 240,000 × 30 = 7.2 million
+
+**Step 3 — cost at an assumed $0.025 per 1,000 transitions**
+- 7,200 × $0.025 = **$180 / month**
+
+**Step 4 — break-even against the $1,500 self-managed pool**
+- 1,500 / 180 ≈ **8.3×** the current volume (about 167,000 runs/day)
+
+**Conclusion:** cost depends on *how many small steps* a workflow has; a feature table does not show this. (Prices are assumptions — check current pricing.)
 </details>
 
 ## Questions and answers
+
 <details><summary><b>[Basic]</b> Give two reasons Airflow is a common default for batch data pipelines.</summary>
 
 Breadth of integrations (providers) and mature batch semantics (schedules, backfills, retries), backed by a large community.

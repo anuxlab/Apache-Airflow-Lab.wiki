@@ -43,6 +43,11 @@ Empty operators are handled by the scheduler without going through the executor,
 Record scheduler CPU and database queries per second at each idle-sleep value, and repeat on Celery to see whether broker round-trips change the intercept.
 </details>
 
+<details><summary><b>[Numerical]</b> Predict the total time for a 30-hop chain of 1-second tasks at idle-sleep 0.5 s (fit: gap = 0.18 + 0.65·idle).</summary>
+
+gap = 0.18 + 0.325 = 0.505 s ⇒ 30 × (1 + 0.505) = **≈ 45 s**. With idle 5 s: gap 3.43 ⇒ 30 × 4.43 = **133 s**.
+</details>
+
 ## References
 - Scheduler configuration — <https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html>
 - Little's law — <https://en.wikipedia.org/wiki/Little%27s_law>

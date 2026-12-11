@@ -1,11 +1,11 @@
 # Goals and Objectives
 
 ## 1. Purpose
-This project has three intertwined purposes:
+This project is a **knowledge base** for Apache Airflow with three connected purposes:
 
-1. **Learning artefact** — a guided path from a first DAG to executor topology and scheduler tuning, usable by beginners and advanced engineers alike.
-2. **Evidence base** — measured answers to design questions that are usually settled by folklore.
-3. **Portfolio and interview preparation** — a reproducible body of work demonstrating engineering judgement, experimental method and honest reporting. See [Resume and Interview Guide](Resume-and-Interview-Guide).
+1. **Teach** — a guided path from orchestration fundamentals to architecture, scheduling theory, scaling models and production practice, with graded questions and worked numericals.
+2. **Measure** — a reproducible experiment ladder that tests the theory and quantifies design trade-offs on free CI infrastructure.
+3. **Connect to practice** — sourced industry case studies and a structured comparison with other orchestrators, so readers can relate the measurements to real deployments.
 
 ## 2. Objectives
 | # | Objective | Realised by |
@@ -49,11 +49,17 @@ Kubernetes/Helm deployments, managed services (MWAA, Cloud Composer, Astronomer)
 | Beginner | A runnable, explained path with checkpoints |
 | Practitioner | Defensible defaults and the evidence behind them |
 | Researcher | Explicit hypotheses, metrics, threats to validity, open questions |
-| Hiring manager / interviewer | Verifiable work: every number traces to a run |
+| Platform / architecture reviewers | Verifiable evidence: every number traces to a run and every claim to a source |
 
 <details><summary><b>Q1.</b> Why state hypotheses before running experiments?</summary>
 
 It prevents post-hoc rationalisation: when a result contradicts the hypothesis (as with SQLite and with the idle/2 model) the contradiction is itself a finding rather than an inconvenience.
+</details>
+
+## Questions and answers
+<details><summary><b>[Intermediate]</b> Why phrase objectives as testable research questions?</summary>
+
+Each question maps to an experiment with an oracle, so the objective can be answered with data or refuted.
 </details>
 
 ## References

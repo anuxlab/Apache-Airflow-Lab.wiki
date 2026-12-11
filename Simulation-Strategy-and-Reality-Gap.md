@@ -38,6 +38,16 @@
 It normalises by the workload's theoretical minimum, so efficiency (ideal ÷ observed) is comparable across cells even when absolute speeds differ between runners.
 </details>
 
+## Questions and answers
+<details><summary><b>[Intermediate]</b> Name two production effects a single-VM Celery test cannot reveal.</summary>
+
+Network latency/partitions between broker, workers and database; node failure and recovery behaviour.
+</details>
+<details><summary><b>[Advanced]</b> How would you extend the lab toward production realism?</summary>
+
+Use multi-VM runners or a Kubernetes cluster, realistic task mixes (CPU/IO/memory), concurrent DAG runs and multiple schedulers, and record scheduler CPU and DB load.
+</details>
+
 ## References
 - GitHub-hosted runners — <https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners>
 - Amdahl's law — <https://en.wikipedia.org/wiki/Amdahl%27s_law>

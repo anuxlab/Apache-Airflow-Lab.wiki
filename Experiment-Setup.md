@@ -82,6 +82,20 @@ python -m harness.diagnose
 In Airflow 3 task processes report to the API server over the Execution API using short-lived tokens signed with this secret; if each process generated its own, tasks could not authenticate.
 </details>
 
+## Questions and answers
+<details><summary><b>[Basic]</b> Why does the lab install Airflow with constraints files?</summary>
+
+They pin the tested dependency versions, making installs reproducible for each Airflow/Python pair.
+</details>
+<details><summary><b>[Intermediate]</b> Why must the JWT secret be identical for the API server, scheduler and workers?</summary>
+
+Tokens used by tasks to call the Execution API are signed with it; mismatched secrets make authentication fail.
+</details>
+<details><summary><b>[Advanced]</b> What risk comes from running Postgres and Redis service containers on the same 4 vCPU as Airflow?</summary>
+
+Resource contention couples the system under test to its dependencies, inflating overhead; the lab keeps this constant across cells and states it as a threat to validity.
+</details>
+
 ## References
 - Airflow architecture overview — <https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html>
 - Installation from PyPI (constraints) — <https://airflow.apache.org/docs/apache-airflow/stable/installation/installing-from-pypi.html>

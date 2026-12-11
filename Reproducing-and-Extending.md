@@ -54,6 +54,16 @@ cd Apache-Airflow-Lab.wiki && git add . && git commit -m "Update wiki" && git pu
 Without a reason-specific oracle any crash passes. State the exit code and a side effect (e.g. empty warehouse).
 </details>
 
+## Questions and answers
+<details><summary><b>[Basic]</b> What is the first workflow to run after forking?</summary>
+
+`00-env-smoke`, to confirm installation, constraints and diagnostics.
+</details>
+<details><summary><b>[Intermediate]</b> How do you add a new matrix axis safely?</summary>
+
+Expose it as a JSON `workflow_dispatch` input, use `fromJSON` in the matrix, give artifacts unique names including the axis, and keep `fail-fast: false`.
+</details>
+
 ## References
 - GitHub CLI — <https://cli.github.com/manual/gh_workflow_run>
 - GitHub Actions — <https://docs.github.com/en/actions>

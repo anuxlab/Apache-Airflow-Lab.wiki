@@ -22,7 +22,7 @@ Fifteen principles, each tied to evidence from this lab (or flagged as supported
 
 ## How to use this list
 - **In design review:** pick the principles relevant to the change and ask "what evidence do we have?"
-- **In interviews:** pair each principle with its number (see [Resume and Interview Guide](Resume-and-Interview-Guide)).
+- **In documentation:** cite principles by number (e.g. "violates P3") so decisions stay traceable.
 - **When extending the lab:** a new experiment should either support, refine or refute a principle.
 
 <details><summary><b>Q1.</b> Which principle was learnt the hard way, and from which event?</summary>
@@ -33,6 +33,16 @@ Principle 3 (assert discovery): the first run silently skipped six of eight DAG 
 <details><summary><b>Q2.</b> Which principle is only half-evidenced?</summary>
 
 Principle 14: E10 measured the latency benefit of lower idle-sleep but not the CPU/database cost.
+</details>
+
+## Questions and answers
+<details><summary><b>[Basic]</b> Which principle protects against silent DAG loss?</summary>
+
+Principle 3 — assert discovery (N files → N DAGs).
+</details>
+<details><summary><b>[Advanced]</b> Two principles can conflict: 'merge trivial tasks' (fewer hops) and 'design for failure' (granular retries). How do you decide?</summary>
+
+Estimate hop gap (≈ 0.18 s + 0.65·idle) against the cost of re-running a larger unit. Merge when tasks are cheap and fail together; keep separate when re-run cost or failure isolation dominates.
 </details>
 
 ## References

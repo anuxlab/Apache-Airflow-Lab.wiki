@@ -1,6 +1,6 @@
-# Real-World Use Cases
+# Lab Findings → Production Decisions
 
-> How each finding maps to production decisions. These are **illustrative engineering scenarios**, not claims about any specific organisation's deployment. Airflow originated at Airbnb (2014) and is an Apache Software Foundation top-level project, widely used for batch data and ML pipelines.
+> How each lab finding maps to a production decision. For what specific organisations report about their own deployments (with sources and scale), see [Industry Adoption and Case Studies](Industry-Adoption-and-Case-Studies); the scenarios below are generic engineering patterns. Airflow originated at Airbnb (2014) and is an Apache Software Foundation top-level project, widely used for batch data and ML pipelines.
 
 ## 1. Scenario map
 | Scenario | Lab experiment | Decision supported | Evidence |
@@ -45,6 +45,16 @@
 <details><summary><b>Q1.</b> A pipeline of 30 trivial dependent tasks takes minutes though each task runs in a second. What do you measure first?</summary>
 
 The gap between consecutive tasks (E10): with a default-like idle-sleep, latency per hop can dwarf task runtime. Then consider merging tasks or tuning the scheduler.
+</details>
+
+## Questions and answers
+<details><summary><b>[Basic]</b> Which lab experiment should you reproduce first for a large DAG estate?</summary>
+
+E05 (parse benchmark) with your real import costs.
+</details>
+<details><summary><b>[Numerical]</b> A team adds a 0.3 s remote call at import time to 400 files. Extra serial parse time per cycle?</summary>
+
+400 × 0.3 = **120 s** — four times a 30 s interval; move the call into a task.
 </details>
 
 ## References

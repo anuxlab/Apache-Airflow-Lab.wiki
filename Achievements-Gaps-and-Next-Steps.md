@@ -34,5 +34,15 @@
 E10 extended with scheduler CPU and database load: it turns a latency curve into a defensible tuning recommendation.
 </details>
 
+## Questions and answers
+<details><summary><b>[Intermediate]</b> Which gap most limits actionable conclusions?</summary>
+
+The missing CPU/DB cost measurements in E10 — latency gains cannot be weighed without cost.
+</details>
+<details><summary><b>[Advanced]</b> Prioritise the roadmap by value/effort.</summary>
+
+Replication (cheap, high value) → E10 cost metrics (cheap) → overhead profiling (medium) → Kubernetes/deferrable studies (expensive).
+</details>
+
 ## References
 - See [Research Directions](Research-Directions) and [Reproducing and Extending](Reproducing-and-Extending).

@@ -54,6 +54,15 @@ Retrying cannot fix bad input; it only delays the alert and wastes compute. `Air
 Using plain `INSERT` without removing the existing partition (duplicates on retry), or splitting delete and insert into separate transactions (a crash between them loses data).
 </details>
 
+<details><summary><b>[Numerical]</b> Using the fit T ≈ 7.6 s + 18.7 µs × rows, predict the net time for 250,000 rows. What reject count would trip a 20 % gate on 1,000 rows, and how does the observed gate case compare?</summary>
+
+T ≈ 7.6 + 18.7×10⁻⁶ × 250,000 = 7.6 + 4.68 ≈ **12.3 s** (extrapolation beyond the measured 100k range — verify). Gate: 20 % of 1,000 = **200 rejects**; the observed case had **457** (45.7 %), i.e. 2.3× the threshold, so it failed non-retryably.
+</details>
+<details><summary><b>[Numerical]</b> Clean rate was 97.8 % for 1,000 requested rows with 2 % injected defects. Why is the clean rate not exactly 98 %?</summary>
+
+Defects are drawn randomly per row (probability 0.02), and a *duplicate-id* defect on the first row has no predecessor to copy so it falls back to another path; also a defect type can still produce a valid row (e.g. a duplicate of an already-rejected id). The seeded generator makes the exact value (978) reproducible.
+</details>
+
 ## References
 - Airflow best practices — idempotent tasks — <https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html>
 - Kleppmann, *Designing Data-Intensive Applications* — <https://dataintensive.net/>

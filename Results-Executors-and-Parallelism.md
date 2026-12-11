@@ -68,6 +68,15 @@ Failures or large slowdowns under concurrent writers — e.g. multiple scheduler
 The ideal makespan depends on the task count (64 vs 48), so efficiency values are not directly comparable; throughput (tasks/s) is.
 </details>
 
+<details><summary><b>[Numerical]</b> Predict the DAG-run time for 200 tasks of 5 s at P = 16 using the measured Postgres efficiency (47.6 %).</summary>
+
+Ideal = ⌈200/16⌉ × 5 = 13 × 5 = 65 s; observed ≈ 65 / 0.476 ≈ **137 s**. (Efficiency also depends on task count; treat as an estimate.)
+</details>
+<details><summary><b>[Numerical]</b> From E06 Postgres: throughput saturates ≈ 2.3 tasks/s. How long to run 10,000 five-second tasks on this host at best?</summary>
+
+10,000 / 2.3 ≈ **4,350 s ≈ 72 min** — whereas the ideal for P = 32 would be ⌈10,000/32⌉ × 5 = 1,565 s ≈ 26 min. Capacity planning from the *measured* ceiling is 2.8× more pessimistic than from slot counts.
+</details>
+
 ## References
 - Airflow executors — <https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html>
 - Airflow architecture overview — <https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html>

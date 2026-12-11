@@ -51,6 +51,20 @@
 It makes API drift visible immediately — the exact signature of the installed version is in the log, so a "unexpected keyword argument" error can be understood without reproducing locally.
 </details>
 
+## Questions and answers
+<details><summary><b>[Basic]</b> What is a heartbeat log line for?</summary>
+
+It shows liveness and progress (run and task-state counts) during long waits so a stall is visible immediately.
+</details>
+<details><summary><b>[Intermediate]</b> Why store <code>output_tail</code> and <code>error</code> inside the result JSON?</summary>
+
+The artifact stays self-explanatory: a failed cell carries its own diagnosis even if logs are lost.
+</details>
+<details><summary><b>[Advanced]</b> Design three alerts for scheduler health.</summary>
+
+(1) scheduler heartbeat age; (2) scheduling delay — time from `scheduled` to `queued`/`running` p95; (3) DAG parse duration and import-error count. These detect 'alive but not scheduling' conditions.
+</details>
+
 ## References
 - GitHub Actions: workflow commands and log grouping — <https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions>
 - Airflow architecture overview — <https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html>

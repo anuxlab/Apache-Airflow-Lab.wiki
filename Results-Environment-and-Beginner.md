@@ -53,6 +53,11 @@ Gross time includes the fixed CLI start-up (0.8–2.2 s here); subtracting a mea
 A test suite that has never been seen to fail may be broken itself. The fixture proves the cycle check actually fires.
 </details>
 
+<details><summary><b>[Numerical]</b> A CI job runs the hello DAG 20 times as separate CLI invocations on 3.4.0/py3.11 (net 6.6 s, start-up 0.8 s). Total time? How much is start-up?</summary>
+
+Gross per run = 6.6 + 0.8 = 7.4 s ⇒ 20 runs = **148 s**; start-up share = 16 s (**≈ 11 %**). Running all DAGs in one process (as the quality suite does) avoids paying that 0.8 s per DAG.
+</details>
+
 ## References
 - Airflow best practices (testing and DAG writing) — <https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html>
 - Installation and constraints — <https://airflow.apache.org/docs/apache-airflow/stable/installation/installing-from-pypi.html>

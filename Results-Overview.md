@@ -56,5 +56,15 @@ Run URL pattern: `https://github.com/anuxlab/Apache-Airflow-Lab/actions/runs/<id
 SQLite-degradation (E06) and idle/2 latency (E10). Unsupported hypotheses correct mental models: the first shows the failure mode of SQLite is workload-dependent; the second yields a fitted model (0.18 + 0.65·idle) that is more useful than the guess.
 </details>
 
+## Questions and answers
+<details><summary><b>[Intermediate]</b> Which findings are strong enough to act on and which need replication?</summary>
+
+Strong: E05 parse penalty, E03 correctness properties, E08 semantics. Replicate before acting: E06 SQLite/Postgres gap at P = 16, E09 topology ranking, E10 fit (3 points).
+</details>
+<details><summary><b>[Advanced]</b> Why report hypotheses and verdicts together?</summary>
+
+It prevents survivorship bias — refuted hypotheses (SQLite, idle/2) are as informative as confirmed ones.
+</details>
+
 ## References
 - Committed results — `docs/results/<workflow>/SUMMARY.md`, `results.csv`, `raw/*.json`

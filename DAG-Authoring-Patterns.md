@@ -80,7 +80,7 @@ Confined to `airlab/compat.py` so DAG files never branch on versions.
 |---|---|---|
 | API/DB call at module level | move into a task | E05 |
 | Large dataframes in XCom | pass file/object-store paths | design principle 6 |
-| `datetime.now()` in tasks | use `ds` | [Scheduling Semantics](Scheduling-Semantics) |
+| `datetime.now()` in tasks | use `ds` | [Scheduling and Time Semantics](Scheduling-and-Time-Semantics) |
 | Plain `INSERT` on retry | delete-write partition | E03 |
 | Retrying deterministic failures | `AirflowFailException` | E03 |
 | DAG file without both words "airflow" and "dag" under safe mode | disable safe mode and test discovery | [Lessons](Threats-to-Validity-and-Lessons) |
@@ -88,6 +88,20 @@ Confined to `airlab/compat.py` so DAG files never branch on versions.
 <details><summary><b>Q1.</b> Why return a file path from <code>extract</code>?</summary>
 
 XComs are stored in the metadata database; passing data through them bloats it and slows scheduling. A path (or object-store URI) keeps the database small and decouples storage from orchestration.
+</details>
+
+## Questions and answers
+<details><summary><b>[Basic]</b> What makes a load idempotent?</summary>
+
+Re-running produces the same final state: delete-then-insert of the partition in one transaction, with a primary key on the partition key.
+</details>
+<details><summary><b>[Intermediate]</b> Why raise <code>AirflowFailException</code> instead of a normal exception for a quality-gate failure?</summary>
+
+It marks the task failed without consuming retries; retrying deterministic bad data wastes time and delays the alert.
+</details>
+<details><summary><b>[Advanced]</b> A mapped task returns 5,000 small dicts via XCom. What would you change?</summary>
+
+Write results to object storage/table and return only a manifest path or count — XCom rows live in the metadata database and 5,000 per run multiplies storage and UI cost (see [Metadata Database](Metadata-Database-and-State)).
 </details>
 
 ## References

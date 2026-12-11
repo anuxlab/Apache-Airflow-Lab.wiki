@@ -56,6 +56,16 @@ With `dag_discovery_safe_mode` enabled, Airflow only parses files whose contents
 Because many things fail. The test must show it failed for the intended reason — here exit code 1 (DagRun failed) plus an empty warehouse.
 </details>
 
+## Questions and answers
+<details><summary><b>[Intermediate]</b> Why does one run per cell limit the conclusions?</summary>
+
+No dispersion estimate: a 5-point difference (e.g. Celery topologies) cannot be distinguished from noise.
+</details>
+<details><summary><b>[Advanced]</b> How would you test whether the py3.12-vs-3.11 start-up difference is a runner effect?</summary>
+
+Run both versions interleaved on the same runners repeatedly (≥ 10 each) and compare paired differences.
+</details>
+
 ## References
 - Airflow configuration reference (`dag_discovery_safe_mode`) — <https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html>
 - GitHub `upload-artifact` — <https://github.com/actions/upload-artifact>

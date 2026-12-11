@@ -1,1 +1,1 @@
-<sub>Apache Airflow Lab · created for learning, resume and interview preparation · experiments run on free GitHub Actions runners (4 vCPU as reported) · figures generated from the committed result archives · [Glossary](Glossary) · [References](References)</sub>
+<sub>Apache Airflow Knowledge Base · theory, experiments and industry practice · experiments run on free GitHub Actions runners (4 vCPU as reported) · figures generated from the committed result archives · [Glossary](Glossary) · [References](References)</sub>

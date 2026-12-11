@@ -45,6 +45,20 @@
 Pure unit tests and DAG hygiene tests (≈ seconds); scenario tests on demand or nightly.
 </details>
 
+## Questions and answers
+<details><summary><b>[Basic]</b> Why run DAG-load tests in CI?</summary>
+
+Import errors, cycles and missing metadata are caught before deployment.
+</details>
+<details><summary><b>[Intermediate]</b> What is a meta-test and give one example from the suite?</summary>
+
+A test of the test infrastructure — e.g. the cycle fixture that must be reported, or the discovery guard asserting N files → N DAGs.
+</details>
+<details><summary><b>[Numerical]</b> The quality suite takes 2.1 s per run. How long for 50 pull requests a day, 3 pushes each?</summary>
+
+150 × 2.1 s = **315 s ≈ 5.3 min/day** of CI time — negligible versus its value.
+</details>
+
 ## References
 - Airflow best practices (testing DAGs) — <https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html>
 - GitHub Actions workflow syntax — <https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions>

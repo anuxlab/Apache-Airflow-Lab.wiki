@@ -70,6 +70,15 @@ The join's trigger rule `none_failed_min_one_success` requires no failed upstrea
 Two independent oracles (database state and files written by tasks) make a false pass much less likely than one.
 </details>
 
+<details><summary><b>[Numerical]</b> The flaky task has <code>retries=3</code>, <code>retry_delay=2 s</code>, fails on tries 1–2. What is the minimum time before it succeeds (task body ≈ 0)?</summary>
+
+Two failures ⇒ two delays = **4 s** plus three process start-ups (≈ 0.5–1 s each in the lab) ⇒ **≈ 5.5–7 s**.
+</details>
+<details><summary><b>[Numerical]</b> Catch-up created 5 runs with <code>max_active_runs=2</code>, each run 20 s. Minimum wall time?</summary>
+
+Waves = ⌈5/2⌉ = 3 ⇒ **≥ 60 s** (plus scheduling gaps).
+</details>
+
 ## References
 - Asset-aware scheduling — <https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html>
 - Airflow best practices — <https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html>
